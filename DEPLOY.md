@@ -47,3 +47,9 @@ Three services, three jobs. **Supabase** = database, login, image storage. **Git
 
 ## Known risks to be aware of
 All code and SQL has been written without being run against a live project, apart from 12 automated tests. Expect a few errors on first deployment. Fix them on a staging project before the public sees anything.
+
+## Keeping the project awake
+Supabase's free plan pauses a project after about a week with no activity. Two protections:
+1. `vercel.json` runs `/api/cron/publish` once a day. That route calls the database, so it counts as activity. It needs `CRON_SECRET` set in Vercel (Vercel sends it automatically). Daily is the most the free Vercel plan allows; scheduled articles are published by pg_cron inside Supabase, not by this job.
+2. Upgrade Supabase to Pro before launch. Paid projects are not paused, and you get daily backups.
+Check that the job runs: Vercel > your project > Settings > Cron Jobs, and look at its logs after the first day.
